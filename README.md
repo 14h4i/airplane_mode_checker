@@ -36,7 +36,7 @@ Add the following line to `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  airplane_mode_checker: ^3.3.0
+  airplane_mode_checker: ^4.0.0
 ```
 
 Add the following import to your Dart code:
@@ -107,8 +107,12 @@ AirplaneModeChecker.instance.listenAirplaneMode(
 
 - **iOS**: 12.0 or higher
 - **Android**: API 16 (Jelly Bean) or higher
-- **Flutter**: 3.3.0 or higher
-- **Dart**: 3.3.0 or higher
+- **Flutter**: 3.44.0 or higher
+- **Dart**: 3.12.0 or higher
+
+The plugin no longer applies the Kotlin Gradle Plugin. On Android Gradle Plugin 9
+and later it builds with built-in Kotlin; on older AGP versions Flutter applies KGP
+automatically.
 
 ## iOS available
 

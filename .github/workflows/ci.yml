@@ -56,6 +56,42 @@ jobs:
       - name: Validate package publication
         run: dart pub publish --dry-run
 
+  android:
+    name: Android build and native tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          cache: true
+
+      - name: Get package dependencies
+        run: flutter pub get
+
+      - name: Get example dependencies
+        working-directory: example
+        run: flutter pub get
+
+      - name: Build example APK
+        working-directory: example
+        run: flutter build apk --debug
+
+      - name: Run Android unit tests
+        working-directory: example/android
+        run: ./gradlew :airplane_mode_checker:testDebugUnitTest
+
   ios-integrations:
     name: iOS integrations (${{ matrix.label }})
     runs-on: macos-latest
@@ -64,8 +100,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: Flutter 3.24.5
-            flutter-version: 3.24.5
+          - label: Flutter 3.44.9
+            flutter-version: 3.44.9
             channel: any
             lint-cocoapods: false
           - label: Flutter stable
