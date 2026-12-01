@@ -1,3 +1,17 @@
+## 4.0.0
+
+**Breaking changes:**
+
+- Migrated the Android implementation to built-in Kotlin. The plugin no longer
+  applies the Kotlin Gradle Plugin, so it builds on Android Gradle Plugin 9 and
+  later.
+- Raised the minimum supported versions to Flutter 3.44 and Dart 3.12.
+
+**Updates:**
+
+- Example app upgraded to AGP 9 with built-in Kotlin enabled.
+- CI now builds the example for Android and runs the native unit tests.
+
 ## 3.3.0
 
 **Updates:**
