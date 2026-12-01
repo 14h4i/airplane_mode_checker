@@ -106,7 +106,7 @@ AirplaneModeChecker.instance.listenAirplaneMode(
 ## Requirements
 
 - **iOS**: 12.0 or higher
-- **Android**: API 16 (Jelly Bean) or higher
+- **Android**: API 24 (Nougat) or higher
 - **Flutter**: 3.44.0 or higher
 - **Dart**: 3.12.0 or higher
 
